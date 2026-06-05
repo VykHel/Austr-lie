@@ -1,0 +1,137 @@
+/* Globální nastavení */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+/* Hlavička */
+header {
+    background-color: #002b49;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* Navigace */
+nav {
+    background-color: #004471;
+    sticky: top;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background-color: #e08e00;
+    font-weight: bold;
+}
+
+/* Hlavní obsah */
+main {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 5px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #002b49;
+    border-bottom: 2px solid #e08e00;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Flexbox rozvržení pro zajímavosti a polohu */
+.flex-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Obrázky s lazy loadingem */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Patička */
+footer {
+    background-color: #002b49;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+/* --- Responzivita (Media Queries) --- */
+
+/* Pro tablety a PC (od 768px výše) */
+@media (min-width: 768px) {
+    .flex-container {
+        flex-direction: row;
+    }
+    
+    .flex-child {
+        flex: 1;
+    }
+    
+    nav ul {
+        flex-direction: row;
+    }
+}
+
+/* Pro mobily (pod 768px) */
+@media (max-width: 767px) {
+    nav ul {
+        flex-direction: column;
+    }
+    
+    nav ul li a {
+        padding: 10px;
+        border-bottom: 1px solid #00558d;
+    }
+}
